@@ -5,6 +5,8 @@ import tensorflow as tf
 from PIL import Image
 import time
 import base64
+import os
+import urllib.request
 
 
 # ── Konfigurasi halaman ──────────────────────────────────────────────────────
@@ -45,12 +47,25 @@ CLASS_INFO = {
     },
 }
 
-# ── Input size model (HARUS SAMA dengan saat training) ───────────────────────
+# ── Input size model ─────────────────────────────────────────────────────────
 IMG_SIZE = (224, 224)
 
-# ── Path model (sesuaikan dengan lokasi file model kamu) ─────────────────────
+# ── Konfigurasi model ────────────────────────────────────────────────────────
+MODEL_URL = "https://github.com/Tiesya234/Green_Coffee_Beans_Classification/releases/download/v1.0/hybrid_model.keras"
 MODEL_PATH = "models/hybrid_model.keras"
 
+
+@st.cache_resource
+def load_model():
+    if not os.path.exists(MODEL_PATH):
+        os.makedirs("models", exist_ok=True)
+
+        with st.spinner("Mengunduh model (sekali saja)..."):
+            urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+
+    return tf.keras.models.load_model(MODEL_PATH)
+
+model = load_model()
 # ── Path gambar background header ─────────────────────────────────────────────
 HEADER_BG_PATH = "assets/header_bg.jpg"
 
@@ -224,15 +239,6 @@ st.markdown("""
     hr { border-color: #F0E6DA; }
 </style>
 """, unsafe_allow_html=True)
-
-
-# ── Load model ───────────────────────────────────────────────────────────────
-@st.cache_resource
-def load_model():
-    """Load model Keras sekali saja, di-cache untuk semua sesi."""
-    model = tf.keras.models.load_model(MODEL_PATH)
-    return model
-
 
 # ── Generate edge map dari gambar RGB (PERSIS seperti fungsi training) ───────
 def canny_from_tensor(image, low_threshold=70, high_threshold=120):
