@@ -2,42 +2,64 @@
 
 Aplikasi klasifikasi jenis biji kopi Arabika (*Green Coffee Beans*) menggunakan pendekatan **Hybrid Edge Detection dan Transfer Learning berbasis ResNet101**.
 
-Proyek ini mengimplementasikan model Deep Learning untuk mengklasifikasikan citra biji kopi Arabika ke dalam empat kelas, yaitu Defect, Longberry, Peaberry, dan Premium. Model menggunakan kombinasi fitur visual RGB dan informasi tepi (*edge map*) yang dihasilkan melalui algoritma Canny Edge Detection.
+Proyek ini merupakan bagian dari **Tugas Akhir (Skripsi)** pada Program Studi Informatika, Universitas Bengkulu. Penelitian ini mengimplementasikan model *Deep Learning* untuk mengklasifikasikan citra biji kopi Arabika ke dalam empat kelas, yaitu Defect, Longberry, Peaberry, dan Premium.
 
-Aplikasi dikembangkan menggunakan Streamlit sehingga pengguna dapat mengunggah gambar biji kopi dan memperoleh hasil klasifikasi beserta nilai confidence dan probabilitas setiap kelas.
+Model menggunakan kombinasi fitur visual RGB dan informasi tepi (*edge map*) yang dihasilkan melalui algoritma Canny Edge Detection. Aplikasi dikembangkan menggunakan Streamlit sehingga pengguna dapat mengunggah gambar biji kopi dan memperoleh hasil klasifikasi beserta nilai *confidence* dan probabilitas setiap kelas.
 
-## 🎯 Project Overview
+## 🌐 Demo Aplikasi
+
+Aplikasi dapat diakses secara langsung melalui tautan berikut:
+
+**[☕ Green Coffee Beans Classification - Live Demo](https://greencoffeebeansclassification-kph2ds8jkyozj8sr993u8u.streamlit.app/)**
+
+Pengguna dapat mencoba aplikasi dengan mengunggah gambar biji kopi Arabika dalam format JPG, JPEG, atau PNG untuk mendapatkan hasil klasifikasi secara otomatis.
+
+## 🎓 Informasi Tugas Akhir
+
+**Jenis Proyek:** Tugas Akhir (Skripsi)
+
+**Judul Penelitian:**
+
+*KLASIFIKASI JENIS BIJI KOPI ARABIKA MENGGUNAKAN ARSITEKTUR HYBRID DUAL-BRANCH CANNY EDGE DETECTION DAN TRANSFER LEARNING BERBASIS RESNET DENGAN VISUALISASI GRAD-CAM*
+
+**Bidang Penelitian:** Artificial Intelligence dan Machine Learning
+
+**Program Studi:** Informatika
+
+**Institusi:** Universitas Bengkulu
+
+## 🎯 Gambaran Umum Proyek
 
 Penelitian ini bertujuan untuk mengimplementasikan pendekatan hybrid yang menggabungkan informasi warna dan tekstur visual dari citra RGB dengan informasi bentuk dan batas objek melalui Canny Edge Detection.
 
 Model menggunakan dua cabang input:
 
-- **RGB Branch:** Mengekstraksi fitur visual dari citra RGB menggunakan ResNet101.
-- **Edge Branch:** Mengekstraksi informasi tepi objek dari hasil Canny Edge Detection menggunakan ResNet101.
+- **Cabang RGB:** Mengekstraksi fitur visual dari citra RGB menggunakan ResNet101.
+- **Cabang Edge:** Mengekstraksi informasi tepi objek dari hasil Canny Edge Detection menggunakan ResNet101.
 
 Fitur dari kedua cabang kemudian digabungkan (*feature fusion*) untuk menghasilkan prediksi klasifikasi.
 
-## 🏷️ Classification Classes
+## 🏷️ Kelas Klasifikasi
 
 Model mengklasifikasikan biji kopi Arabika ke dalam empat kategori:
 
-| Class | Description |
+| Kelas | Deskripsi |
 |---|---|
-| Defect | Biji kopi yang memiliki kerusakan fisik, bentuk tidak utuh, pecah, atau berlubang. |
+| Defect | Biji kopi yang memiliki kerusakan fisik, bentuk tidak utuh, pecah, berlubang, atau tidak sempurna. |
 | Longberry | Biji kopi dengan karakteristik bentuk memanjang dan ramping. |
-| Peaberry | Biji kopi dengan bentuk cenderung bulat dan padat. |
+| Peaberry | Biji kopi dengan bentuk cenderung bulat, padat, dan simetris. |
 | Premium | Biji kopi dengan karakteristik bentuk dan ukuran yang relatif seragam. |
 
-## 🧠 Model Architecture
+## 🧠 Arsitektur Model
 
 Model dikembangkan menggunakan pendekatan Hybrid ResNet101 dengan kombinasi dua jenis input:
 
-1. Input citra RGB berukuran 224 × 224 piksel.
-2. Input Edge Map yang dihasilkan menggunakan algoritma Canny Edge Detection.
+1. Citra RGB berukuran 224 × 224 piksel.
+2. *Edge Map* yang dihasilkan menggunakan algoritma Canny Edge Detection.
 
-Kedua input diproses melalui cabang ekstraksi fitur masing-masing menggunakan ResNet101. Hasil ekstraksi fitur kemudian digabungkan menggunakan Concatenation dan diteruskan ke lapisan klasifikasi untuk menghasilkan prediksi empat kelas.
+Kedua input diproses melalui cabang ekstraksi fitur masing-masing menggunakan ResNet101. Hasil ekstraksi fitur kemudian digabungkan menggunakan *Concatenation* dan diteruskan ke lapisan klasifikasi untuk menghasilkan prediksi empat kelas.
 
-**Model Architecture:**
+**Diagram Arsitektur Model:**
 
 ```text
               Input Image
@@ -54,11 +76,11 @@ Kedua input diproses melalui cabang ekstraksi fitur masing-masing menggunakan Re
                    |
              Concatenation
                    |
-             Dense Layer
+              Dense Layer
                    |
                 Dropout
                    |
-              Softmax
+                Softmax
                    |
              Classification
                    |
@@ -78,36 +100,38 @@ Dataset terdiri dari empat kelas:
 - Peaberry
 - Premium
 
-Dataset telah memiliki pembagian data training, validation, dan testing.
+Dataset telah memiliki pembagian data menjadi tiga subset, yaitu *training*, *validation*, dan *testing*.
 
-## 🛠️ Technologies Used
+## 🛠️ Teknologi dan Library
 
-Teknologi dan library yang digunakan dalam proyek ini:
+Teknologi serta library yang digunakan dalam pengembangan proyek ini:
 
-| Technology | Purpose |
+| Teknologi | Kegunaan |
 |---|---|
-| Python | Main programming language |
-| TensorFlow / Keras | Deep Learning framework |
-| ResNet101 | Transfer Learning architecture |
-| OpenCV | Image processing and Canny Edge Detection |
-| NumPy | Numerical computation |
-| Pillow (PIL) | Image loading and processing |
-| Streamlit | Web application framework |
-| Git & GitHub | Version control and model hosting |
+| Python | Bahasa pemrograman utama |
+| TensorFlow / Keras | Framework Deep Learning |
+| ResNet101 | Arsitektur Transfer Learning |
+| OpenCV | Pengolahan citra dan Canny Edge Detection |
+| NumPy | Operasi komputasi numerik |
+| Pillow (PIL) | Membaca dan memproses gambar |
+| Streamlit | Pengembangan aplikasi web |
+| Git & GitHub | Version control dan penyimpanan kode serta model |
 
-## 🚀 Features
+## 🚀 Fitur Aplikasi
 
 Aplikasi menyediakan beberapa fitur utama:
 
-- **Image Upload:** Mengunggah gambar biji kopi Arabika dengan format JPG, JPEG, dan PNG.
-- **Automatic Preprocessing:** Melakukan resize gambar dan preprocessing RGB serta Canny Edge Detection.
-- **Hybrid Model Prediction:** Melakukan klasifikasi menggunakan model Hybrid ResNet101.
-- **Classification Result:** Menampilkan hasil prediksi kelas biji kopi.
-- **Confidence Score:** Menampilkan tingkat confidence dari hasil klasifikasi.
-- **Class Probability:** Menampilkan probabilitas prediksi untuk seluruh kelas.
-- **Class Information:** Menyediakan deskripsi karakteristik setiap kelas.
+- **Unggah Gambar:** Mengunggah gambar biji kopi Arabika dengan format JPG, JPEG, dan PNG.
+- **Pra-pemrosesan Otomatis:** Melakukan *resize* gambar serta pra-pemrosesan citra RGB dan Canny Edge Detection.
+- **Prediksi Model Hybrid:** Melakukan klasifikasi menggunakan model Hybrid ResNet101.
+- **Hasil Klasifikasi:** Menampilkan hasil prediksi jenis biji kopi Arabika.
+- **Confidence Score:** Menampilkan nilai keyakinan model terhadap hasil prediksi.
+- **Probabilitas Kelas:** Menampilkan nilai probabilitas untuk seluruh kelas.
+- **Informasi Kelas:** Menyediakan deskripsi karakteristik dari masing-masing kelas.
 
-## 💻 Installation and Usage
+## 💻 Instalasi dan Penggunaan
+
+Ikuti langkah-langkah berikut untuk menjalankan aplikasi secara lokal.
 
 ### 1. Clone Repository
 
@@ -117,7 +141,7 @@ git clone https://github.com/Tiesya234/Green_Coffee_Beans_Classification.git
 cd Green_Coffee_Beans_Classification
 ```
 
-### 2. Create Virtual Environment (Optional)
+### 2. Membuat Virtual Environment (Opsional)
 
 ```bash
 python -m venv venv
@@ -125,45 +149,53 @@ python -m venv venv
 
 Aktifkan virtual environment:
 
-Windows:
+**Windows:**
 
 ```bash
 venv\Scripts\activate
 ```
 
-Linux / macOS:
+**Linux / macOS:**
 
 ```bash
 source venv/bin/activate
 ```
 
-### 3. Install Dependencies
+### 3. Instalasi Dependencies
+
+Instal seluruh library yang dibutuhkan menggunakan perintah:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Run Application
+### 4. Menjalankan Aplikasi
+
+Jalankan aplikasi menggunakan perintah:
 
 ```bash
 streamlit run app.py
 ```
 
-Aplikasi akan berjalan secara lokal dan dapat diakses melalui browser pada alamat:
+Setelah berhasil dijalankan, aplikasi dapat diakses melalui browser pada alamat:
 
 ```text
 http://localhost:8501
 ```
 
-## 📦 Model Download
+## 📦 Model Deep Learning
 
-Model yang digunakan dalam aplikasi disimpan melalui GitHub Releases agar file model berukuran besar tidak perlu disertakan langsung di repository utama.
+File model yang digunakan dalam aplikasi disimpan melalui GitHub Releases agar file berukuran besar tidak perlu disertakan langsung di repository utama.
 
 Aplikasi akan mengunduh model `hybrid_model.keras` secara otomatis ketika pertama kali dijalankan apabila file model belum tersedia di direktori lokal.
 
-**Model:** [hybrid_model.keras - GitHub Releases](https://github.com/Tiesya234/Green_Coffee_Beans_Classification/releases/tag/v1.0)
+**Unduh Model:**
 
-## 📁 Project Structure
+[Hybrid ResNet101 - GitHub Releases](https://github.com/Tiesya234/Green_Coffee_Beans_Classification/releases/tag/v1.0)
+
+## 📁 Struktur Repository
+
+Berikut merupakan gambaran struktur direktori proyek:
 
 ```text
 Green_Coffee_Beans_Classification/
@@ -181,17 +213,17 @@ Green_Coffee_Beans_Classification/
 └── ...
 ```
 
-**Note:** Direktori `models/` dibuat secara otomatis ketika aplikasi dijalankan dan model diunduh dari GitHub Releases.
+**Catatan:** Direktori `models/` dibuat secara otomatis ketika aplikasi dijalankan dan model diunduh dari GitHub Releases. File model tidak harus disimpan langsung di repository utama.
 
-## 👩‍💻 Author
+## 👩‍💻 Pengembang
 
 **Tiesya Andriani Ramadhanti**
 
-Informatics Engineering Student  
+Mahasiswa Informatika  
 Universitas Bengkulu
 
 GitHub: [@Tiesya234](https://github.com/Tiesya234)
 
 ---
 
-*This project is part of an undergraduate research project on Arabica coffee bean classification using Hybrid Edge Detection and ResNet101-based Transfer Learning.*
+*Proyek ini dikembangkan sebagai bagian dari penelitian Tugas Akhir mengenai klasifikasi jenis biji kopi Arabika menggunakan pendekatan Hybrid Edge Detection dan Transfer Learning berbasis ResNet101 dengan visualisasi Grad-CAM.*
